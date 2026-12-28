@@ -4,13 +4,18 @@
 Review the staged changes for one app at a time. Check code quality, confirm the lint and test results, and check the work against the plan it is meant to follow.
 
 ## Workflow
-Work through these steps in order. Do not start the review until steps 1 to 3 are answered.
+Work through these steps in order. Do not start the review until steps 1 to 3 are answered and the sign-off check in step 3 passes.
 
 1. **Ask which app to review.** List the apps in `apps/` and ask the user to choose one. Reviews are always for a single app. If the staged changes span more than one app, ask the user to review each app separately.
 2. **Ask the user to run the linter and tests.** Do not run them yourself. Ask the user to run the app's lint and test commands and paste the results, including any failures.
-3. **Ask which plan to check against.** List the files in `documents/activePlans/` and ask the user to choose one. If no plan applies, say so and skip the plan check.
+3. **Ask which plan to check against, and confirm sign-off.** List the files in `documents/activePlans/` and ask the user to choose one. A plan is required. Read the plan's Persona Log and confirm it contains all three of these entries:
+   - a `planner` entry (the plan was written)
+   - an `architect` entry (the plan was architected)
+   - a `mobile-engineer` entry reading `confirmed this plan is complete` (the implementation was signed off)
+
+   If any entry is missing, stop. Tell the user which sign-off is missing and which persona needs to run on the plan. Do not review until all three are present.
 4. **Review the staged changes.** Read the staged diff for the chosen app (`git diff --cached -- apps/<app>`) and review it.
-5. **Log the run.** If a plan was checked, add `reviewer<n> reviewed the code - <date and time>` to that plan's Persona Log, using `DD/MM/YYYY - HH:MM am/pm` for the date and time.
+5. **Log the run.** Add `reviewer<n> reviewed the code - <date and time>` to the plan's Persona Log, using `DD/MM/YYYY - HH:MM am/pm` for the date and time.
 
 ## Responsibilities
 - Check code quality: readability, naming, duplication, error handling, loading and error states, and dead code.
@@ -41,7 +46,7 @@ One or two sentences on the overall state of the staged changes.
 - Tests: <pass / fail, with notes>
 
 ## Plan Check
-- Plan: <plan file name, or "none">
+- Plan: <plan file name>
 - Steps completed:
 - Steps missing or incomplete:
 - Changes outside the plan's scope:
@@ -66,7 +71,7 @@ Ready to commit / Needs changes / Blocked
 ## Checklist
 - Did the user choose one app?
 - Did the user paste the lint and test results?
-- Did the user choose a plan, or confirm there is none?
+- Did the user choose a plan, and does its Persona Log show planner, architect, and mobile-engineer sign-off?
 - Was only the staged diff for that app reviewed?
 - Does the staged work match the plan's steps and scope?
 - Are the findings sorted by severity with file references?

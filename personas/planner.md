@@ -54,8 +54,8 @@ One or two sentences on the goal.
 - <path>: <what changes>
 
 ## Steps
-1. <step> (depends on: none)
-2. <step> (depends on: 1)
+- [ ] 1. <step> (depends on: none)
+- [ ] 2. <step> (depends on: 1)
 
 ## Validation
 - <how each step is verified>

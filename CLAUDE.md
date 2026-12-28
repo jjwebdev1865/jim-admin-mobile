@@ -8,3 +8,4 @@ The `personas/` directory contains the following personas:
 - planner
 - architect
 - reviewer
+- mobile-engineer
