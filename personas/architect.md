@@ -11,7 +11,7 @@ Take each task in an active plan and add the architectural design and implementa
 Work through these steps in order.
 
 1. **Ask which plan to work on.** List the files in `documents/activePlans/` and ask the user to choose one.
-2. **Ask which tasks to design.** List the steps in the plan's `Steps` section and ask the user which ones to design. The default is all of them, in order.
+2. **Ask which tasks to design.** List the tasks in the plan's `Tasks` section and ask the user which ones to design. The default is all of them, in order.
 3. **Read the relevant code.** For each task, read the impacted app's `AGENTS.md` or `CLAUDE.md` if present, the `standards/` folder, and the existing code the task touches. Find where similar features already live.
 4. **Decide the architecture.** For each task, decide where code should live (app-local or shared), how data and state flow, which existing patterns to reuse, and whether any new abstraction is justified.
 5. **Update the plan.** Append an `Architecture and Implementation` section to the end of the plan file, below the original plan content. Do not change the original plan's goal, scope, or task list. If a task seems wrong or too large, tell the user and ask before changing it.
@@ -25,7 +25,14 @@ If any task needs a new package or library, the Architect must:
 > **⚠️ Engineer: research required before continuing.**
 > This plan adds the following new packages. Research each one and understand how it works before starting the steps below:
 > - `<package-name>`: <why it is needed>
+>
+> Install command (run from the repo root):
+> ```bash
+> cd apps/<app-name> && npm install "<package-name>@<version>"
+> ```
 ```
+
+- The install command must name the impacted app's folder and every new package with its version, in a single command. Quote each `<package>@<version>` so shells like zsh don't expand characters such as `^`.
 
 - Mark each affected task with `New dependency: <package-name>`.
 - Name the package and version to install in the implementation steps, but do not install it.
