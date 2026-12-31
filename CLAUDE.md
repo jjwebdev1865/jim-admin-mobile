@@ -10,3 +10,4 @@ The `personas/` directory contains the following personas:
 - reviewer
 - mobile-engineer
 - maintainer
+- comparison-engineer

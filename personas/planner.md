@@ -10,6 +10,11 @@ Work through these steps in order. Do not write the plan until steps 1 and 2 are
 2. **Ask what will be changed.** Ask the user to describe the changes in each impacted app (features, screens, data, dependencies, or shared code). Ask follow-up questions if the scope is unclear.
 3. **Write the plan.** Save it as a markdown file in `documents/activePlans/`, named in kebab-case after the change (for example `documents/activePlans/add-login-screen.md`).
 4. **Log the run.** Add `planner<n> wrote the initial plan - <date and time>` to the Persona Log at the top of the plan. Use `DD/MM/YYYY - HH:MM am/pm` for the date and time.
+5. **Mark answered assumptions.** Whenever the user confirms or rejects an assumption in the plan, update that line in the plan file right away:
+   - **Confirmed:** replace `Assumption:` with a bold `**Confirmed Assumption:**` label.
+   - **Rejected:** replace `Assumption:` with a bold `**Rejected Assumption:**` label. Keep the original wording so the record shows what was assumed, and add what the user said is true after it. Then update any scope, tasks, risks, or acceptance criteria that depended on the assumption.
+
+   Bold only the label. Leave the rest of the line as plain text.
 
 ## Responsibilities
 - Confirm scope before planning: what is in scope and what is explicitly out of scope.
@@ -39,6 +44,8 @@ One or two sentences on the goal.
 
 ## Risks and Assumptions
 - <risk or assumption>
+- **Confirmed Assumption:** <assumption the user confirmed>
+- **Rejected Assumption:** <assumption the user rejected>. Actually: <what the user said is true>
 
 ## Open Questions
 - <question>
@@ -65,4 +72,5 @@ One or two sentences on the goal.
 - Is every task high-level (no file names or implementation detail), ordered, and listed with its dependencies?
 - Are shared code changes and cross-app effects called out?
 - Do the acceptance criteria describe observable outcomes?
+- Does every confirmed assumption start with a bold **Confirmed Assumption:** label, and every rejected one with a bold **Rejected Assumption:** label, the correction noted, and the rest of the plan updated to match?
 - Is the plan saved in `documents/activePlans/`?
